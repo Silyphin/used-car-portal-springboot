@@ -77,14 +77,11 @@ cd used-car-portal
 ```
 
 ### 2. Database Setup
-```sql
--- Create database
-CREATE DATABASE used_car_portal;
 
--- Create user (optional)
-CREATE USER 'carportal'@'localhost' IDENTIFIED BY 'your_password';
-GRANT ALL PRIVILEGES ON used_car_portal.* TO 'carportal'@'localhost';
-FLUSH PRIVILEGES;
+#### Import the provided SQL dump (Recommended)
+```bash
+# Import the complete database with sample data
+mysql -u root -p < database/used_car_portal.sql
 ```
 
 ### 3. Configure Database Connection
@@ -192,6 +189,14 @@ src/
 │       │   └── contact.html                 # Contact page
 │       ├── application.properties           # Application configuration
 │       └── logback-spring.xml              # Logging configuration
+├── database/
+│   └── used_car_portal.sql                 # Database dump with sample data
+├── docs/
+│   ├── screenshots/                        # Application screenshots
+│   └── api-documentation.md               # API documentation
+├── .gitignore                              # Git ignore file
+├── README.md                               # Project documentation
+└── pom.xml                                 # Maven configuration
 ```
 
 ## 🗄️ Database Schema
@@ -230,19 +235,27 @@ src/
 
 ## 🔑 Default Admin Setup
 
-To create an admin user:
+The provided SQL dump includes pre-configured admin accounts:
 
-1. **Register a regular user** through the web interface
-2. **Update the user's role in the database**:
+### Admin Account
+- **Username**: `admin`
+- **Password**: `admin123`
+- **Email**: `admin@autoxpress.com`
+- **Role**: `ROLE_ADMIN`
+
+### Test User Accounts
+- **Username**: `Silyphin` | **Password**: `password123` | **Role**: `ROLE_USER`
+- **Username**: `abc` | **Password**: `password123` | **Role**: `ROLE_USER`
+
+**Security Note**: Change these default passwords in production!
+
+### Create Additional Admin Users
+To promote an existing user to admin:
 ```sql
 UPDATE users SET role = 'ROLE_ADMIN' WHERE username = 'your_username';
 ```
 
-Or use the password encoding utility:
-```bash
-# Run the ManualPasswordCreate utility to encode passwords
-mvn exec:java -Dexec.mainClass="com.autoxpress.usedcarportal.util.ManualPasswordCreate"
-```
+Or use the admin panel to promote users after logging in as admin.
 
 ## 🌐 API Endpoints
 
@@ -353,6 +366,24 @@ spring.thymeleaf.cache=true
 upload.dir=/var/uploads/used-car-portal/
 ```
 
+2. **Build for production**:
+```bash
+mvn clean package -DskipTests
+```
+
+3. **Run with production profile**:
+```bash
+java -jar target/used-car-portal-1.0.0.jar --spring.profiles.active=prod
+```
+
+### Docker Deployment (Optional)
+```dockerfile
+FROM openjdk:17-jdk-slim
+COPY target/used-car-portal-1.0.0.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java","-jar","/app.jar"]
+```
+
 ## 🧪 Testing
 
 ### Running Tests
@@ -368,22 +399,59 @@ mvn surefire-report:report
 ```
 
 ### Manual Testing Checklist
-- [ ] User registration and login
-- [ ] Car listing creation and editing
-- [ ] Search and filtering functionality
-- [ ] Appointment booking and management
-- [ ] Bidding system functionality
-- [ ] Admin panel operations
+- [ ] User registration and login with default accounts
+- [ ] Car listing creation and editing (test with provided users)
+- [ ] Search and filtering functionality (test with sample cars)
+- [ ] Appointment booking and management (test with sample data)
+- [ ] Bidding system functionality (test with existing bids)
+- [ ] Admin panel operations (login as admin user)
 - [ ] File upload and image handling
 - [ ] Responsive design on mobile devices
 
+### Sample Data for Testing
+The database includes:
+- **5 sample users** with different roles
+- **5 sample car listings** with various makes and models
+- **10 sample appointments** with different statuses
+- **14 sample bids** demonstrating the bidding workflow
 
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**Database Connection Issues**
+```
+Error: Could not connect to MySQL
+Solution: Verify MySQL is running and credentials are correct
+```
+
+**File Upload Issues**
+```
+Error: Could not save uploaded file
+Solution: Check upload directory permissions and disk space
+```
+
+**Image Display Issues**
+```
+Error: Images not displaying
+Solution: Verify image paths and web resource mapping
+```
+
+**Login Issues**
+```
+Error: Authentication failed
+Solution: Check password encoding and user roles
+```
+
+### Debug Mode
+Enable debug logging in `application.properties`:
+```properties
+logging.level.com.autoxpress.usedcarportal=DEBUG
+logging.level.org.springframework.security=DEBUG
+```
 
 
 ## 📄 License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-
-
-**AutoXpress** - *Connecting car buyers and sellers with trust and transparency* 🚗✨
