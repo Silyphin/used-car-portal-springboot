@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - AutoXpress</title>
+	<link href="/css/admin-users.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">>
+</head>
+<body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+    
+    <div class="hero-section">
+        <div class="container text-center">
+            <h1><i class="fas fa-user-shield me-3"></i>Admin Dashboard</h1>
+            <p class="mb-0 opacity-75">Manage users, cars, and appointments</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="stats-card">
+                    <i class="fas fa-users stats-icon text-primary"></i>
+                    <h3 th:text="${#lists.size(users)}">0</h3>
+                    <p class="mb-0">Total Users</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stats-card">
+                    <i class="fas fa-car stats-icon text-success"></i>
+                    <h3 th:text="${#lists.size(cars)}">0</h3>
+                    <p class="mb-0">Total Cars</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stats-card">
+                    <i class="fas fa-calendar-check stats-icon text-info"></i>
+                    <h3 th:text="${#lists.size(appointments)}">0</h3>
+                    <p class="mb-0">Appointments</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Management -->
+        <div class="card admin-card">
+            <div class="card-header">
+                <h3><i class="fas fa-users-cog me-2"></i>Manage Users</h3>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-user me-2"></i>Username</th>
+                                <th><i class="fas fa-envelope me-2"></i>Email</th>
+                                <th><i class="fas fa-shield-alt me-2"></i>Role</th>
+                                <th><i class="fas fa-cog me-2"></i>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="user : ${users}">
+                                <td th:text="${user.username}" class="fw-semibold"></td>
+                                <td th:text="${user.email}"></td>
+                                <td>
+                                    <span th:class="${user.role == 'ROLE_ADMIN'} ? 'role-badge role-admin' : 'role-badge role-user'" 
+                                          th:text="${user.role == 'ROLE_ADMIN'} ? 'Admin' : 'User'"></span>
+                                </td>
+                                <td th:if="${user.role != 'ROLE_ADMIN'}">
+                                    <form th:action="@{/admin/user/set-admin/{id}(id=${user.id})}" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-success btn-sm btn-enhanced">
+                                            <i class="fas fa-user-plus me-1"></i>Set Admin
+                                        </button>
+                                    </form>
+                                </td>
+                                <td th:if="${user.role == 'ROLE_ADMIN'}">
+                                    <span class="text-muted"><i class="fas fa-crown me-1"></i>Admin</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cars Management -->
+        <div class="card admin-card">
+            <div class="card-header">
+                <h3><i class="fas fa-car-side me-2"></i>Manage Cars</h3>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-industry me-2"></i>Make</th>
+                                <th><i class="fas fa-car me-2"></i>Model</th>
+                                <th><i class="fas fa-dollar-sign me-2"></i>Price</th>
+                                <th><i class="fas fa-toggle-on me-2"></i>Status</th>
+                                <th><i class="fas fa-cog me-2"></i>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="car : ${cars}">
+                                <td th:text="${car.make}" class="fw-semibold"></td>
+                                <td th:text="${car.model}"></td>
+                                <td th:text="'$' + ${#numbers.formatDecimal(car.price, 0, 'COMMA', 2, 'POINT')}" class="fw-bold text-success"></td>
+                                <td>
+                                    <span th:class="${car.active} ? 'active-yes' : 'active-no'">
+                                        <i th:class="${car.active} ? 'fas fa-check-circle' : 'fas fa-times-circle'" class="me-1"></i>
+                                        <span th:text="${car.active} ? 'Active' : 'Inactive'"></span>
+                                    </span>
+                                </td>
+                                <td>
+                                    <form th:action="@{/admin/car/activate/{id}(id=${car.id})}" method="post" th:if="${!car.active}" class="d-inline">
+                                        <button type="submit" class="btn btn-success btn-sm btn-enhanced">
+                                            <i class="fas fa-play me-1"></i>Activate
+                                        </button>
+                                    </form>
+                                    <form th:action="@{/admin/car/deactivate/{id}(id=${car.id})}" method="post" th:if="${car.active}" class="d-inline">
+                                        <button type="submit" class="btn btn-danger btn-sm btn-enhanced">
+                                            <i class="fas fa-pause me-1"></i>Deactivate
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appointments Management -->
+        <div class="card admin-card">
+            <div class="card-header">
+                <h3><i class="fas fa-calendar-alt me-2"></i>Manage Appointments</h3>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-car me-2"></i>Car</th>
+                                <th><i class="fas fa-user me-2"></i>User</th>
+                                <th><i class="fas fa-calendar me-2"></i>Date</th>
+                                <th><i class="fas fa-clock me-2"></i>Time</th>
+                                <th><i class="fas fa-info-circle me-2"></i>Status</th>
+                                <th><i class="fas fa-cog me-2"></i>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="appointment : ${appointments}">
+                                <td th:text="${appointment.car.make} + ' ' + ${appointment.car.model}" class="fw-semibold"></td>
+                                <td th:text="${appointment.user.username}"></td>
+                                <td th:text="${#temporals.format(appointment.appointmentDate, 'MMM dd, yyyy')}"></td>
+                                <td th:text="${#temporals.format(appointment.appointmentTime, 'hh:mm a')}"></td>
+                                <td>
+                                    <span th:class="'status-badge status-' + ${#strings.toLowerCase(appointment.status)}" 
+                                          th:text="${appointment.status}"></span>
+                                </td>
+                                <td th:if="${appointment.status == 'PENDING'}">
+                                    <form th:action="@{/admin/appointment/approve/{id}(id=${appointment.id})}" method="post" class="d-inline me-1">
+                                        <button type="submit" class="btn btn-success btn-sm btn-enhanced">
+                                            <i class="fas fa-check me-1"></i>Approve
+                                        </button>
+                                    </form>
+                                    <form th:action="@{/admin/appointment/deny/{id}(id=${appointment.id})}" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-danger btn-sm btn-enhanced">
+                                            <i class="fas fa-times me-1"></i>Deny
+                                        </button>
+                                    </form>
+                                </td>
+                                <td th:if="${appointment.status != 'PENDING'}">
+                                    <span class="text-muted"><i class="fas fa-check-double me-1"></i>Processed</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

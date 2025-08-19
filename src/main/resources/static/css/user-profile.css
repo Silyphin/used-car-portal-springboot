@@ -1,0 +1,128 @@
+:root {
+          --primary: #2563eb;
+          --success: #059669;
+          --danger: #dc2626;
+          --warning: #d97706;
+          --light: #f8fafc;
+      }
+
+      .profile-header {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: white;
+          padding: 4rem 0;
+      }
+
+      .card-enhanced {
+          border: none;
+          border-radius: 12px;
+          box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      }
+
+      .car-card {
+          border-radius: 15px;
+          overflow: hidden;
+      }
+
+      .car-card img {
+          height: 200px;
+          object-fit: cover;
+      }
+      
+      .card-body{
+          padding-bottom: 15px;
+      }
+
+      .btn-enhanced {
+          border-radius: 8px;
+          padding: 0.75rem 1.5rem;
+          font-weight: 600;
+      }
+
+      .btn-primary-enhanced {
+          background: linear-gradient(135deg, var(--primary) 0%, rgb(132, 120, 235) 100%);
+          border: none;
+          color: white;
+      }
+
+      .table-enhanced {
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      }
+
+      .table-enhanced thead {
+          background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+          color: white;
+      }
+
+      .badge-status {
+          padding: 0.5rem 1rem;
+          border-radius: 20px;
+          font-weight: 600;
+      }
+
+      .status-pending { background: var(--warning); color: white; }
+      .status-confirmed, .status-accepted { background: var(--success); color: white; }
+      .status-cancelled, .status-rejected { background: var(--danger); color: white; }
+
+      .section-header {
+          color: var(--primary);
+          font-weight: 700;
+          margin-bottom: 1.5rem;
+          border-bottom: 3px solid var(--primary);
+          padding-bottom: 0.5rem;
+          display: inline-block;
+      }
+
+      .no-data {
+          text-align: center;
+          padding: 2rem;
+          color: #64748b;
+      }
+
+      .price-display {
+          font-weight: 700;
+          color: var(--success);
+          font-size: 1.1rem;
+      }
+
+      .sidebar-item {
+          background: var(--light);
+          border-radius: 8px;
+          padding: 1rem;
+          margin-bottom: 0.75rem;
+      }
+
+      /* Fixed table cell styling */
+      .table td {
+          vertical-align: middle;
+          padding: 1rem 0.75rem;
+      }
+
+      .action-cell {
+          width: 150px;
+          min-width: 150px;
+          text-align: center;
+          padding: 1rem 0.75rem !important;
+      }
+
+      .status-text {
+          font-style: italic;
+          color: #6c757d;
+          font-size: 0.9em;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.5rem;
+          height: 100%;
+          min-height: 40px;
+      }
+
+      /* Ensure consistent table row height */
+      .table tbody tr {
+          min-height: 60px;
+      }
+
+      .table tbody td {
+          border-top: 1px solid #dee2e6;
+      } 

@@ -1,0 +1,147 @@
+:root {
+        --primary: #2563eb;
+        --success: #059669;
+        --danger: #dc2626;
+        --warning: #d97706;
+        --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    body {
+        background: #f8fafc;
+        min-height: 100vh;
+    }
+    
+    .hero-section {
+        background: var(--gradient);
+        color: white;
+        padding: 3rem 0;
+        margin-bottom: 2rem;
+    }
+    
+    .filter-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        margin-bottom: 2rem;
+    }
+    
+    .car-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        transition: box-shadow 0.2s ease;
+        overflow: hidden;
+        height: 100%;
+    }
+    
+    .car-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .car-image {
+        height: 250px;
+        object-fit: cover;
+    }
+    
+    .form-control, .form-select {
+        border-radius: 6px;
+        border: 1px solid #d1d5db;
+        padding: 0.75rem 1rem;
+        transition: border-color 0.2s ease;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+    }
+    
+    .btn {
+        border-radius: 6px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-primary {
+        background: var(--primary);
+        border-color: var(--primary);
+    }
+    
+    .btn-primary:hover {
+        background: #1d4ed8;
+        border-color: #1d4ed8;
+    }
+    
+    .btn-secondary {
+        background: #6b7280;
+        border-color: #6b7280;
+    }
+    
+    .btn-secondary:hover {
+        background: #4b5563;
+        border-color: #4b5563;
+    }
+    
+    .btn-outline-primary {
+        color: var(--primary);
+        border-color: var(--primary);
+    }
+    
+    .btn-outline-primary:hover {
+        background: var(--primary);
+        border-color: var(--primary);
+    }
+    
+    .price-tag {
+        background: var(--primary);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+    
+    .seller-info {
+        background: #f1f5f9;
+        border-radius: 6px;
+        padding: 0.75rem;
+        margin: 0.5rem 0;
+    }
+    
+    .no-results {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 3rem;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .stats-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    
+    .form-floating label {
+        color: #64748b;
+        font-weight: 500;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .card-title {
+        color: #1e293b;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }

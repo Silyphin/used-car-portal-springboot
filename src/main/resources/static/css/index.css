@@ -1,0 +1,20 @@
+.hero-section {
+           background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+           color: white;
+           padding: 4rem 0;
+       }
+       .feature-icon {
+           font-size: 3rem;
+           color: #667eea;
+       }
+       .stats-section {
+           background-color: #f8f9fa;
+       }
+       .testimonial-card {
+           border: none;
+           box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+       }
+       .car-card:hover {
+           transform: translateY(-5px);
+           transition: transform 0.3s ease;
+       }
